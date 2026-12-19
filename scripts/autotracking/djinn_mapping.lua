@@ -72,3 +72,21 @@ DJINN_MAPPING = {
     [124] = "jupiter_8",
     [125] = "jupiter_6"
 }
+
+-- Starting with 0.3.0, the APWorld treats djinns as proper items.
+-- Since we have to support the "gstla_djinn_held_*" key for a while to not break on older seeds,
+-- we need some kind of compatibility layer that only counts these djinns once.
+-- We can probably remove this layer a few months after 0.3.0 was released.
+DJINN_AP_ID_START = 16384000
+DJINN_FLAG_START = 48
+DJINN_FLAGS_PER_ELEMENT = 20
+DJINN_PER_ELEMENT = 18
+DJINN_FLAG_BY_AP_ID = {}
+
+for flag, _ in pairs(DJINN_MAPPING) do
+    local offset = flag - DJINN_FLAG_START
+    local element = offset // DJINN_FLAGS_PER_ELEMENT
+    local djinndex = offset % DJINN_FLAGS_PER_ELEMENT
+    local ap_id = DJINN_AP_ID_START + 2 * (element * DJINN_PER_ELEMENT + djinndex)
+    DJINN_FLAG_BY_AP_ID[ap_id] = flag
+end
