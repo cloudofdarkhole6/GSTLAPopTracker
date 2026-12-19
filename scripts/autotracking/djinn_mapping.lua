@@ -1,6 +1,6 @@
 DJINN_MAPPING = {
-	[48] = "venus_0",
-	[49] = "venus_13",
+    [48] = "venus_0",
+    [49] = "venus_13",
     [50] = "venus_14",
     [51] = "venus_15",
     [52] = "venus_16",
