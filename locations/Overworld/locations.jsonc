@@ -269,7 +269,7 @@
 							"name": "Submerged Chest",
 							"short_name": "Req. Parch",
 							"access_rules": [
-								"$hasDjinnCountLogic|10,$neg|sett_hide_yellows,[frost],parch", "$hasDjinnCountLogic|10,frost,parch"
+								"[$hasDjinnCountLogic|10],$neg|sett_hide_yellows,[frost],parch", "$hasDjinnCountLogic|10,frost,parch"
 							],
 							"capture_item": true,
 							"item_count": 1,
@@ -279,7 +279,7 @@
 							"name": "Aqua Hydra",
 							"short_name": "Hydra",
 							"access_rules": [
-								"$hasDjinnCountLogic|10,$neg|sett_hide_yellows,[frost]", "$hasDjinnCountLogic|10,frost"
+								"[$hasDjinnCountLogic|10],$neg|sett_hide_yellows,[frost]", "$hasDjinnCountLogic|10,frost"
 							],
 							"hosted_item": "aqua_hydra_defeated"
 						},
@@ -287,7 +287,7 @@
 							"name": "Lemurian Ship",
 							"short_name": "Ship",
 							"access_rules": [
-								"$hasDjinnCountLogic|10,$neg|sett_hide_yellows,[frost],douse", "$hasDjinnCountLogic|10,frost,douse"
+								"[$hasDjinnCountLogic|10],$neg|sett_hide_yellows,[frost],douse", "$hasDjinnCountLogic|10,frost,douse"
 							],
 							"hosted_item": "lemurian_ship"
 						}
@@ -672,7 +672,7 @@
 						{
 							"name": "Briggs Fight",
 							"short_name": "Briggs",
-							"access_rules": ["$hasDjinnCountLogic|6"],
+							"access_rules": ["$hasDjinnCountLogic|6", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|6]"],
 							"hosted_item": "briggs_defeated"
 						},
 						{
@@ -831,7 +831,7 @@
 						{
 							"name": "Scoop Gem",
 							"short_name": "Scoop",
-							"access_rules": ["$hasDjinnCountLogic|3,pound"],
+							"access_rules": ["$hasDjinnCountLogic|3,pound", "$neg|sett_hide_yellows,[$hasDjinnCountLogic]|3,pound"],
 							"item_count": 1
 						},
 						{
@@ -922,7 +922,7 @@
 						{
 							"name": "Daedalus Tablet",
 							"short_name": "Daedalus",
-							"access_rules": ["$hasDjinnCountLogic|64,pound"],
+							"access_rules": ["$hasDjinnCountLogic|64,pound", "$neg|sett_hide_yellows,$hasDjinnCountLogic|64,pound"],
 							"item_count": 1
 						},
 						{
@@ -1485,7 +1485,7 @@
 						},
 						{
 							"name": "Trident",
-							"access_rules": ["$hasDjinnCountLogic|20,briggs_escaped,left_prong,center_prong,right_prong,reveal"],
+							"access_rules": ["$hasDjinnCountLogic|20,briggs_escaped,left_prong,center_prong,right_prong,reveal", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|20],briggs_escaped,left_prong,center_prong,right_prong,reveal"],
 							"capture_item": true,
 							"item_count": 1
 						}
@@ -1564,9 +1564,9 @@
 							"name": "Serpent Defeated",
 							"short_name": "Cleared",
 							"access_rules": [
-								"$hasDjinnCountLogic|24,$neg|sett_hide_yellows,[growth],dancing_idol,cyclone",
+								"[$hasDjinnCountLogic|24],$neg|sett_hide_yellows,[growth],dancing_idol,cyclone",
 								"$hasDjinnCountLogic|24,growth,dancing_idol,cyclone",
-								"$hasDjinnCountLogic|16,$neg|sett_hide_yellows,[growth],dancing_idol,cyclone,whirlwind",
+								"[$hasDjinnCountLogic|16],$neg|sett_hide_yellows,[growth],dancing_idol,cyclone,whirlwind",
 								"$hasDjinnCountLogic|16,growth,dancing_idol,cyclone,whirlwind"
 							],
 							"hosted_item": "serpent_defeated"
@@ -1597,7 +1597,7 @@
 						{
 							"name": "Catastrophe Tablet",
 							"short_name": "Catastrophe",
-							"access_rules": ["$hasDjinnCountLogic|64,teleport"],
+							"access_rules": ["$hasDjinnCountLogic|64,teleport", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|64],teleport"],
 							"item_count": 1
 						},
 						{
@@ -1841,7 +1841,7 @@
 						{
 							"name": "Azul Tablet",
 							"short_name": "Azul",
-							"access_rules": ["$hasDjinnCountLogic|64,grind,lift"],
+							"access_rules": ["$hasDjinnCountLogic|64,grind,lift", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|64],grind,lift"],
 							"item_count": 1
 						},
 						{
@@ -2189,7 +2189,7 @@
 							"name": "Iris Tablet",
 							"short_name": "Iris",
 							"item_count": 1,
-							"access_rules": ["lift,sand,$hasDjinnCountLogic|72"]
+							"access_rules": ["lift,sand,$hasDjinnCountLogic|72", "$neg|sett_hide_yellows,lift,sand,[$hasDjinnCountLogic|72]"]
 						}
 					]
 				},
@@ -2695,7 +2695,7 @@
 						{
 							"name": "Trial Road Cleared",
 							"short_name": "Trial Road",
-							"access_rules": ["$hasDjinnCountLogic|28,shaman's_rod,whirlwind"],
+							"access_rules": ["$hasDjinnCountLogic|28,shaman's_rod,whirlwind", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|28],shaman's_rod,whirlwind"],
 							"hosted_item": "trial_road"
 						},
 						{
@@ -2866,13 +2866,14 @@
 						{
 							"name": "Flame Dragons",
 							"short_name": "Agatio",
-							"access_rules": ["$hasDjinnCountLogic|48,pound,burst,blaze,reveal,teleport,grind"],
+							"access_rules": ["[$hasDjinnCountLogic|48],pound,burst,blaze,reveal,teleport,grind", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|48],pound,burst,blaze,reveal,teleport,grind"],
+							"hosted_item": "flame_dragons",
 							"item_count": 1
 						},
 						{
 							"name": "Lighthouse Heated",
 							"short_name": "Heated",
-							"access_rules": ["flame_dragons,mars_star"],
+							"access_rules": ["flame_dragons,mars_star", "$neg|sett_hide_yellows,[$hasDjinnCountLogic|48],pound,burst,blaze,reveal,teleport,grind,mars_star"],
 							"hosted_item": "mars_lit"
 						},
 						{
@@ -2911,7 +2912,7 @@
 							"name": "Doom Dragon",
 							"short_name": "Victory",
 							"access_rules": [
-								"$hasDjinnCountLogic|56,$neg|sett_hide_yellows,cyclone,[hover],frost,[carry],[sand]",
+								"[$hasDjinnCountLogic]|56,$neg|sett_hide_yellows,cyclone,[hover],frost,[carry],[sand]",
 								"$hasDjinnCountLogic|56,cyclone,hover,frost,carry,sand"
 							],
 							"hosted_item": "doom_dragon"
